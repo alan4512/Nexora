@@ -7,6 +7,7 @@ This document describes the three project-local GitHub Copilot skills used in Ne
 ### frontend-design
 
 - **Source:** [anthropics/skills](https://github.com/anthropics/skills), `skills/frontend-design`
+- **skills.sh:** [https://www.skills.sh/anthropics/skills/frontend-design](https://www.skills.sh/anthropics/skills/frontend-design)
 - **Author:** Anthropic
 - **What it does:** Helps shape a distinctive interface by guiding visual direction, typography, layout, responsive behavior, accessibility, and user-facing language.
 - **When it triggers:** Use it when creating a page or refreshing an existing interface, especially when making decisions about visual identity, hierarchy, content, and responsive presentation.
@@ -23,6 +24,7 @@ This document describes the three project-local GitHub Copilot skills used in Ne
 ### vercel-react-best-practices
 
 - **Source:** [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), `skills/react-best-practices`
+- **skills.sh:** [https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 - **Author:** Vercel
 - **What it does:** Provides practical guidance for keeping React code efficient and maintainable, including rendering behavior, data work, and bundle size.
 - **When it triggers:** Use it when implementing or reviewing React components, changing data flows, or investigating avoidable rendering and loading costs.
@@ -31,6 +33,7 @@ This document describes the three project-local GitHub Copilot skills used in Ne
 ### web-design-guidelines
 
 - **Source:** [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), `skills/web-design-guidelines`
+- **skills.sh:** [https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines)
 - **Author:** Vercel
 - **What it does:** Provides a structured way to inspect an interface for accessibility, interaction, content, and responsive-design issues.
 - **When it triggers:** Use it when reviewing a page or component for accessibility, usability, or alignment with web interface conventions.
