@@ -303,3 +303,607 @@ code {
     border-right-color: var(--border);
   }
 }
+
+:root {
+  color-scheme: dark;
+  --canvas: #142430;
+  --surface: #1b303d;
+  --line: #34505d;
+  --text-main: #edf4f2;
+  --text-muted: #b5c7c9;
+  --mint: #77d7c2;
+  --mint-soft: rgba(119, 215, 194, 0.12);
+  --warm: #e0b477;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Aptos", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+#app {
+  width: min(100%, 1280px);
+  max-width: none;
+  min-height: 100svh;
+  margin: 0 auto;
+  border: 0;
+  display: block;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 20px;
+  padding: 10px 16px;
+  transform: translateY(-150%);
+  border-radius: 0 0 6px 6px;
+  background: var(--mint);
+  color: var(--canvas);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+.hero-section,
+.capabilities-section,
+.approach-section,
+.site-footer {
+  width: min(calc(100% - 64px), 1160px);
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 11px;
+  color: var(--text-main);
+  font-family: "Bahnschrift", "Aptos Display", "Segoe UI", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--mint);
+  border-radius: 7px;
+  transform: rotate(-8deg);
+}
+
+.brand-mark span {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--mint);
+  border-radius: 2px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.site-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-nav a:hover,
+.text-link:hover {
+  color: var(--mint);
+}
+
+.course-label {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.page-main {
+  min-height: 0;
+  display: block;
+  padding: 0;
+  text-align: left;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: center;
+  gap: clamp(44px, 7vw, 92px);
+  padding-block: clamp(76px, 10vw, 126px) clamp(88px, 10vw, 126px);
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--mint);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.hero-title,
+.section-title {
+  color: var(--text-main);
+  font-family: "Bahnschrift", "Aptos Display", "Segoe UI", sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero-title {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.8rem, 5.2vw, 4.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+.hero-description {
+  max-width: 58ch;
+  margin: 26px 0 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 19px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.button-primary {
+  background: var(--mint);
+  color: #102a2a;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  background: #95e5d3;
+}
+
+.text-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.hero-note {
+  margin: 28px 0 0;
+  color: #91a8ad;
+  font-size: 0.82rem;
+}
+
+.workflow-figure {
+  position: relative;
+  margin: 0;
+  padding: clamp(22px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(rgba(181, 199, 201, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(181, 199, 201, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.workflow-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-main);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.workflow-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warm);
+  box-shadow: 0 0 0 4px rgba(224, 180, 119, 0.12);
+}
+
+.workflow-list {
+  position: relative;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-list::after {
+  position: absolute;
+  top: 25px;
+  right: 4px;
+  bottom: 25px;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.workflow-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 38px 1fr 9px;
+  align-items: center;
+  gap: 14px;
+  min-height: 65px;
+  border-bottom: 1px solid rgba(52, 80, 93, 0.7);
+}
+
+.workflow-stage:last-child {
+  border-bottom: 0;
+}
+
+.stage-number,
+.focus-number {
+  color: var(--mint);
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-copy {
+  display: grid;
+  gap: 1px;
+}
+
+.stage-title {
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.stage-detail {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.stage-node {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.workflow-stage:first-child .stage-node,
+.workflow-stage:last-child .stage-node {
+  border-color: var(--warm);
+}
+
+.workflow-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.workflow-footer-line {
+  width: 24px;
+  height: 1px;
+  background: var(--warm);
+}
+
+.capabilities-section {
+  padding-block: clamp(64px, 8vw, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+  align-items: end;
+  gap: 48px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  max-width: 19ch;
+  margin: 0;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+}
+
+.section-intro {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 6vw, 76px);
+  margin-top: 54px;
+}
+
+.focus-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 15px;
+  padding: 25px 0 27px;
+  border-top: 1px solid var(--line);
+}
+
+.focus-number {
+  padding-top: 4px;
+}
+
+.focus-item h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-family: "Bahnschrift", "Aptos Display", "Segoe UI", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.focus-item p {
+  max-width: 46ch;
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.91rem;
+  line-height: 1.7;
+}
+
+.approach-section {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(28px, 6vw, 76px);
+  padding-block: clamp(54px, 7vw, 78px);
+  border-top: 1px solid var(--line);
+}
+
+.approach-section .eyebrow {
+  margin: 7px 0 0;
+}
+
+.approach-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.9fr);
+  align-items: end;
+  gap: 40px;
+}
+
+.approach-content .section-title {
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.approach-content p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.site-footer {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-brand {
+  min-height: 40px;
+  font-size: 1.05rem;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .course-label {
+    display: none;
+  }
+
+  .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .hero-title {
+    max-width: 16ch;
+  }
+
+  .workflow-figure {
+    width: min(100%, 600px);
+    box-sizing: border-box;
+  }
+
+  .section-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 28px;
+  }
+
+  .approach-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  .site-header,
+  .hero-section,
+  .capabilities-section,
+  .approach-section,
+  .site-footer {
+    width: calc(100% - 40px);
+  }
+
+  .site-header {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .site-nav {
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-nav a {
+    font-size: 0.82rem;
+  }
+
+  .hero-section {
+    gap: 40px;
+    padding-block: 66px 72px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 12vw, 3.55rem);
+  }
+
+  .hero-description {
+    margin-top: 20px;
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .workflow-figure {
+    padding: 20px;
+  }
+
+  .section-heading,
+  .focus-grid,
+  .approach-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-heading {
+    gap: 18px;
+  }
+
+  .focus-grid {
+    margin-top: 34px;
+  }
+
+  .focus-item {
+    padding-block: 20px 22px;
+  }
+
+  .approach-section {
+    gap: 16px;
+    padding-block: 48px;
+  }
+
+  .site-footer {
+    min-height: 78px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding-block: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
