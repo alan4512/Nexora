@@ -1,0 +1,36 @@
+{
+  "categories": [
+    { "id": "web", "name": "Веб-приложения", "provisional": true },
+    { "id": "mobile", "name": "Мобильные приложения", "provisional": true },
+    { "id": "tools", "name": "Программные инструменты", "provisional": true }
+  ],
+  "projects": [
+    {
+      "id": "example-project-1",
+      "title": "Пример проекта 1",
+      "description": "Демонстрационная карточка. Показывает, как в галерее будет выглядеть студенческий проект.",
+      "categoryId": "web",
+      "image": "/images/project-placeholder.svg",
+      "imageAlt": "Заглушка: изображение проекта появится позже",
+      "demo": true
+    },
+    {
+      "id": "example-project-2",
+      "title": "Пример проекта 2",
+      "description": "Демонстрационная карточка. Настоящие проекты публикуются только после подтверждения авторства.",
+      "categoryId": "mobile",
+      "image": "/images/project-placeholder.svg",
+      "imageAlt": "Заглушка: изображение проекта появится позже",
+      "demo": true
+    },
+    {
+      "id": "example-project-3",
+      "title": "Пример проекта 3",
+      "description": "Демонстрационная карточка. Название, описание и изображение — примеры, а не сведения о реальной работе.",
+      "categoryId": "tools",
+      "image": "/images/project-placeholder.svg",
+      "imageAlt": "Заглушка: изображение проекта появится позже",
+      "demo": true
+    }
+  ]
+}

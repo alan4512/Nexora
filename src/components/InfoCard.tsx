@@ -1,15 +1,19 @@
 import type { ReactNode } from 'react'
+import Heading, { type HeadingLevel } from './Heading'
 
 type InfoCardProps = {
   title: string
+  headingLevel?: HeadingLevel
   children: ReactNode
 }
 
 /** A titled content card used for page sections. */
-export default function InfoCard({ title, children }: InfoCardProps) {
+export default function InfoCard({ title, headingLevel = 2, children }: InfoCardProps) {
   return (
     <li className="info-card">
-      <h2 className="info-card-title">{title}</h2>
+      <Heading level={headingLevel} className="info-card-title">
+        {title}
+      </Heading>
       <div className="info-card-body">{children}</div>
     </li>
   )

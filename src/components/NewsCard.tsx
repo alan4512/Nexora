@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
 import { formatNewsDate, newsTypeLabels, type NewsItem } from '../data/news'
 import DemoLabel from './DemoLabel'
+import Heading, { type HeadingLevel } from './Heading'
 
 type NewsCardProps = {
   item: NewsItem
+  headingLevel?: HeadingLevel
 }
 
-export default function NewsCard({ item }: NewsCardProps) {
+export default function NewsCard({ item, headingLevel = 2 }: NewsCardProps) {
   return (
     <li className="news-card">
       <p className="news-meta">
@@ -14,9 +16,9 @@ export default function NewsCard({ item }: NewsCardProps) {
         <time dateTime={item.date}>{formatNewsDate(item.date)}</time>
         {item.demo ? <DemoLabel /> : null}
       </p>
-      <h2 className="news-card-title">
+      <Heading level={headingLevel} className="news-card-title">
         <Link to={`/news/${item.id}`}>{item.title}</Link>
-      </h2>
+      </Heading>
       <p className="news-summary">{item.summary}</p>
     </li>
   )
