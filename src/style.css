@@ -91,8 +91,9 @@ button:focus-visible {
 /* Shared content width */
 .site-header,
 .hero-section,
-.capabilities-section,
+.home-section,
 .approach-section,
+.home-cta,
 .page-intro,
 .page-section,
 .site-footer {
@@ -248,7 +249,7 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Home page (content unchanged; light styling)
+   Home page (FR-13)
    ========================================================================== */
 
 .hero-section {
@@ -256,7 +257,7 @@ button:focus-visible {
   grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
   align-items: center;
   gap: clamp(44px, 7vw, 92px);
-  padding-block: clamp(76px, 10vw, 126px) clamp(88px, 10vw, 126px);
+  padding-block: clamp(48px, 6vw, 80px) clamp(64px, 8vw, 104px);
 }
 
 .eyebrow {
@@ -277,27 +278,50 @@ button:focus-visible {
 }
 
 .hero-title {
-  max-width: 13ch;
   margin: 0;
-  font-size: clamp(2.8rem, 5.2vw, 4.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
+}
+
+.hero-brand {
+  display: block;
+  font-size: clamp(3.2rem, 7.4vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 14px;
+  color: var(--color-primary);
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.hero-tagline {
+  max-width: 30ch;
+  margin: 26px 0 0;
+  color: var(--color-text);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
 .hero-description {
   max-width: 58ch;
-  margin: 26px 0 0;
+  margin: 14px 0 0;
   color: var(--color-text-muted);
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: 1.02rem;
+  line-height: 1.75;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 22px;
-  margin-top: 32px;
+  gap: 12px;
+  margin-top: 30px;
 }
 
 .button {
@@ -326,6 +350,17 @@ button:focus-visible {
   background: var(--color-primary-hover);
 }
 
+.button-secondary {
+  border-color: var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.button-secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .text-link {
   min-height: 44px;
   display: inline-flex;
@@ -340,12 +375,6 @@ button:focus-visible {
 
 .text-link:hover {
   color: var(--color-primary);
-}
-
-.hero-note {
-  margin: 28px 0 0;
-  color: var(--color-text-muted);
-  font-size: 0.82rem;
 }
 
 .workflow-figure {
@@ -415,7 +444,7 @@ button:focus-visible {
 }
 
 .stage-number,
-.focus-number {
+.feature-number {
   color: var(--color-primary);
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -465,8 +494,8 @@ button:focus-visible {
   background: var(--color-accent);
 }
 
-.capabilities-section {
-  padding-block: clamp(64px, 8vw, 96px);
+.home-section {
+  padding-block: clamp(56px, 7vw, 88px);
   border-top: 1px solid var(--color-line);
 }
 
@@ -489,20 +518,33 @@ button:focus-visible {
   letter-spacing: -0.035em;
 }
 
+.section-aside {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
 .section-intro {
-  margin: 0 0 4px;
+  margin: 0;
   color: var(--color-text-muted);
   line-height: 1.75;
 }
 
-.focus-grid {
+.feature-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 54px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.focus-item {
+.info-grid.home-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 40px;
+}
+
+.feature-card {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr);
   gap: 15px;
@@ -513,11 +555,11 @@ button:focus-visible {
   box-shadow: var(--shadow-soft);
 }
 
-.focus-number {
+.feature-number {
   padding-top: 4px;
 }
 
-.focus-item h3 {
+.feature-title {
   margin: 0;
   color: var(--color-text);
   font-size: 1.1rem;
@@ -525,7 +567,7 @@ button:focus-visible {
   letter-spacing: -0.01em;
 }
 
-.focus-item p {
+.feature-description {
   max-width: 46ch;
   margin: 8px 0 0;
   color: var(--color-text-muted);
@@ -562,6 +604,44 @@ button:focus-visible {
   color: var(--color-text-muted);
   font-size: 0.92rem;
   line-height: 1.75;
+}
+
+.home-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(120deg, var(--color-primary-soft), var(--color-accent-soft));
+}
+
+.home-cta-copy {
+  max-width: 52ch;
+}
+
+.home-cta-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.home-cta-copy p {
+  margin: 10px 0 0;
+  color: var(--color-text-muted);
+}
+
+.home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ==========================================================================
@@ -622,6 +702,18 @@ button:focus-visible {
   letter-spacing: -0.01em;
 }
 
+.info-card-text {
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.section-note {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
 .placeholder {
   margin: 0;
   color: var(--color-text-muted);
@@ -670,6 +762,72 @@ button:focus-visible {
   margin: 0;
   color: var(--color-text);
   font-weight: 600;
+}
+
+/* Projects (FR-21) */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.project-card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg-subtle);
+}
+
+.project-body {
+  padding: 20px 22px 24px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.project-description {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
 /* News (FR-23, FR-25) */
@@ -866,10 +1024,6 @@ button:focus-visible {
     gap: 48px;
   }
 
-  .hero-title {
-    max-width: 16ch;
-  }
-
   .workflow-figure {
     width: min(100%, 600px);
     box-sizing: border-box;
@@ -900,8 +1054,8 @@ button:focus-visible {
     padding-block: 56px 64px;
   }
 
-  .hero-title {
-    font-size: clamp(2.3rem, 11vw, 3.3rem);
+  .hero-brand {
+    font-size: clamp(2.9rem, 15vw, 3.6rem);
   }
 
   .hero-description {
@@ -910,10 +1064,11 @@ button:focus-visible {
   }
 
   .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
     margin-top: 24px;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 140px;
   }
 
   .workflow-figure {
@@ -921,7 +1076,7 @@ button:focus-visible {
   }
 
   .section-heading,
-  .focus-grid,
+  .feature-grid,
   .approach-section {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -930,12 +1085,26 @@ button:focus-visible {
     gap: 18px;
   }
 
-  .focus-grid {
+  .feature-grid {
     margin-top: 34px;
   }
 
-  .focus-item {
+  .info-grid.home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+
+  .feature-card {
     padding: 20px;
+  }
+
+  .home-cta-actions,
+  .home-cta-actions .button {
+    width: 100%;
+  }
+
+  .home-cta-actions .button {
+    box-sizing: border-box;
   }
 
   .approach-section {

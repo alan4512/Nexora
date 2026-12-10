@@ -1,6 +1,7 @@
 import InfoCard from '../components/InfoCard'
 import PageIntro from '../components/PageIntro'
 import Placeholder from '../components/Placeholder'
+import { technologyGroups } from '../data/technologies'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 export default function TechnologiesPage() {
@@ -16,12 +17,12 @@ export default function TechnologiesPage() {
 
       <section className="page-section" aria-label="Технологии">
         <ul className="info-grid">
-          <InfoCard title="Языки программирования">
-            <Placeholder />
-          </InfoCard>
-          <InfoCard title="Инструменты">
-            <Placeholder />
-          </InfoCard>
+          {technologyGroups.map((group) => (
+            <InfoCard key={group.id} title={group.title}>
+              <p className="info-card-text">{group.description}</p>
+              <Placeholder />
+            </InfoCard>
+          ))}
         </ul>
       </section>
     </>

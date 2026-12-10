@@ -1,78 +1,63 @@
+import { Link } from 'react-router-dom'
+import FeatureCard from '../components/FeatureCard'
+import InfoCard from '../components/InfoCard'
+import NewsCard from '../components/NewsCard'
+import Placeholder from '../components/Placeholder'
+import ProjectCard from '../components/ProjectCard'
+import SectionHeading from '../components/SectionHeading'
+import { homeContent } from '../data/home'
+import { newsItems } from '../data/news'
+import { findProjectCategory, projects } from '../data/projects'
+import { reasons } from '../data/reasons'
+import { technologyGroups } from '../data/technologies'
 import { usePageTitle } from '../hooks/usePageTitle'
 
-const developmentStages = [
-  { number: '01', title: 'Требования', detail: 'Понять задачу' },
-  { number: '02', title: 'Архитектура', detail: 'Спроектировать решение' },
-  { number: '03', title: 'Разработка', detail: 'Создать продукт' },
-  { number: '04', title: 'Тестирование', detail: 'Проверить качество' },
-]
-
-const focusAreas = [
-  {
-    number: '01',
-    title: 'Ясные требования',
-    description:
-      'Определяем проблему, аудиторию и ожидаемый результат до начала разработки.',
-  },
-  {
-    number: '02',
-    title: 'Продуманная архитектура',
-    description:
-      'Разделяем ответственность и выбираем решения, которые легко объяснить и развивать.',
-  },
-  {
-    number: '03',
-    title: 'Поддерживаемый код',
-    description:
-      'Строим понятную основу проекта, в которой проще вносить изменения и находить ошибки.',
-  },
-  {
-    number: '04',
-    title: 'Проверяемое качество',
-    description:
-      'Проверяем поведение системы и оцениваем результат, а не только факт написания кода.',
-  },
-]
+const LATEST_NEWS_COUNT = 3
+const FEATURED_PROJECTS_COUNT = 3
 
 export default function HomePage() {
   usePageTitle()
 
+  const { hero, lifecycle, approach, cta } = homeContent
+  const latestNews = newsItems.slice(0, LATEST_NEWS_COUNT)
+  const featuredProjects = projects.slice(0, FEATURED_PROJECTS_COUNT)
+
   return (
     <>
-      <section className="hero-section" id="overview" aria-labelledby="hero-title">
+      <section className="hero-section" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow">Финальный проект · Web &amp; Internet Technologies</p>
+          <p className="eyebrow">{hero.eyebrow}</p>
           <h1 className="hero-title" id="hero-title">
-            От инженерной идеи — к надёжному программному решению.
+            <span className="hero-brand" translate="no">
+              Nexora
+            </span>
+            <span className="hero-subtitle" lang="en">
+              Software Engineering — Engineering College
+            </span>
           </h1>
-          <p className="hero-description">
-            Nexora — учебный проект по программной инженерии о полном цикле
-            создания программного обеспечения: от понимания задачи до
-            проверки готового решения.
-          </p>
+          <p className="hero-tagline">{hero.tagline}</p>
+          <p className="hero-description">{hero.description}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#capabilities">
-              Изучить направления
-            </a>
-            <a className="text-link" href="#approach">
-              Инженерный подход
-              <span aria-hidden="true">↗</span>
-            </a>
+            <Link className="button button-primary" to="/admission">
+              Поступить
+            </Link>
+            <Link className="button button-secondary" to="/curriculum">
+              Учебный план
+            </Link>
           </div>
-          <p className="hero-note">
-            Один проект. Внимание к каждому этапу.
-          </p>
         </div>
 
         <figure className="workflow-figure">
           <figcaption className="workflow-heading">
             <span className="workflow-indicator" aria-hidden="true" />
-            Жизненный цикл разработки
+            {lifecycle.title}
           </figcaption>
           <ol className="workflow-list">
-            {developmentStages.map((stage) => (
-              <li className="workflow-stage" key={stage.number}>
-                <span className="stage-number">{stage.number}</span>
+            {lifecycle.stages.map((stage, index) => (
+              <li className="workflow-stage" key={stage.id}>
+                <span className="stage-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <span className="stage-copy">
                   <span className="stage-title">{stage.title}</span>
                   <span className="stage-detail">{stage.detail}</span>
@@ -83,54 +68,109 @@ export default function HomePage() {
           </ol>
           <div className="workflow-footer">
             <span className="workflow-footer-line" aria-hidden="true" />
-            <span>Последовательность важна</span>
+            <span>{lifecycle.footer}</span>
           </div>
         </figure>
       </section>
 
-      <section
-        className="capabilities-section"
-        id="capabilities"
-        aria-labelledby="capabilities-title"
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">В фокусе проекта</p>
-            <h2 className="section-title" id="capabilities-title">
-              Качество закладывается на каждом этапе.
-            </h2>
-          </div>
-          <p className="section-intro">
-            Программная инженерия помогает превратить хорошую идею в
-            понятное, надёжное и развиваемое решение.
-          </p>
-        </div>
-
-        <div className="focus-grid">
-          {focusAreas.map((area) => (
-            <article className="focus-item" key={area.number}>
-              <span className="focus-number">{area.number}</span>
-              <div>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-              </div>
-            </article>
+      <section className="home-section" aria-labelledby="reasons-title">
+        <SectionHeading
+          id="reasons-title"
+          eyebrow="Преимущества направления"
+          title="Качество закладывается на каждом этапе."
+          intro="Программная инженерия помогает превратить хорошую идею в понятное, надёжное и развиваемое решение."
+        />
+        <ul className="feature-grid">
+          {reasons.map((reason, index) => (
+            <FeatureCard
+              key={reason.id}
+              number={index + 1}
+              title={reason.title}
+              description={reason.description}
+            />
           ))}
+        </ul>
+      </section>
+
+      <section className="home-section" aria-labelledby="technologies-title">
+        <SectionHeading
+          id="technologies-title"
+          eyebrow="Технологии"
+          title="Языки и инструменты"
+          intro="Список технологий, которые изучают на направлении, будет опубликован после подтверждения колледжем."
+          link={{ to: '/technologies', label: 'Все технологии' }}
+        />
+        <ul className="info-grid home-grid">
+          {technologyGroups.map((group) => (
+            <InfoCard key={group.id} title={group.title} headingLevel={3}>
+              <p className="info-card-text">{group.description}</p>
+              <Placeholder />
+            </InfoCard>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home-section" aria-labelledby="projects-title">
+        <SectionHeading
+          id="projects-title"
+          eyebrow="Проекты студентов"
+          title="Учебные проекты"
+          intro="Пока здесь демонстрационные карточки с меткой «Пример». Настоящие работы появятся после подтверждения авторства."
+          link={{ to: '/projects', label: 'Все проекты' }}
+        />
+        <ul className="info-grid home-grid">
+          {featuredProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              category={findProjectCategory(project.categoryId)}
+              headingLevel={3}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <section className="home-section" aria-labelledby="news-title">
+        <SectionHeading
+          id="news-title"
+          eyebrow="Новости и события"
+          title="Последние новости"
+          link={{ to: '/news', label: 'Все новости' }}
+        />
+        <ul className="info-grid home-grid">
+          {latestNews.map((item) => (
+            <NewsCard key={item.id} item={item} headingLevel={3} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="approach-section" aria-labelledby="approach-title">
+        <p className="eyebrow">{approach.eyebrow}</p>
+        <div className="approach-content">
+          <h2 className="section-title" id="approach-title">
+            {approach.title}
+          </h2>
+          <p>{approach.text}</p>
         </div>
       </section>
 
-      <section className="approach-section" id="approach" aria-labelledby="approach-title">
-        <p className="eyebrow">Принцип Nexora</p>
-        <div className="approach-content">
-          <h2 className="section-title" id="approach-title">
-            Сначала понять задачу. Затем спроектировать. И только после —
-            писать код.
+      <section className="home-cta" aria-labelledby="cta-title">
+        <div className="home-cta-copy">
+          <h2 className="home-cta-title" id="cta-title">
+            {cta.title}
           </h2>
-          <p>
-            Этот проект показывает, что сильное программное решение
-            начинается не с количества строк, а с ясных целей, обоснованных
-            решений и внимательной проверки результата.
-          </p>
+          <p>{cta.text}</p>
+        </div>
+        <div className="home-cta-actions">
+          <Link className="button button-primary" to="/about">
+            О направлении
+          </Link>
+          <Link className="button button-secondary" to="/curriculum">
+            Учебный план
+          </Link>
+          <Link className="button button-secondary" to="/admission">
+            Поступление
+          </Link>
         </div>
       </section>
     </>
