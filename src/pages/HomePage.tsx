@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import FaqAccordion from '../components/FaqAccordion'
 import FeatureCard from '../components/FeatureCard'
 import InfoCard from '../components/InfoCard'
 import NewsCard from '../components/NewsCard'
 import Placeholder from '../components/Placeholder'
 import ProjectCard from '../components/ProjectCard'
 import SectionHeading from '../components/SectionHeading'
+import { faqItems } from '../data/faq'
 import { homeContent } from '../data/home'
 import { newsItems } from '../data/news'
 import { findProjectCategory, projects } from '../data/projects'
@@ -142,6 +144,16 @@ export default function HomePage() {
             <NewsCard key={item.id} item={item} headingLevel={3} />
           ))}
         </ul>
+      </section>
+
+      <section className="home-section" id="faq" aria-labelledby="faq-title">
+        <SectionHeading
+          id="faq-title"
+          eyebrow="FAQ"
+          title="Частые вопросы"
+          intro="Ответы на вопросы о направлении. Сведения, которые колледж ещё не подтвердил, отмечены как уточняемые."
+        />
+        <FaqAccordion items={faqItems} />
       </section>
 
       <section className="approach-section" aria-labelledby="approach-title">
