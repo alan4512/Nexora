@@ -1656,3 +1656,164 @@ button:focus-visible {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Teachers page (FR-19)
+   ========================================================================== */
+
+.teacher-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.teacher-card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.teacher-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-bg-subtle);
+}
+
+.teacher-body {
+  padding: 20px 22px 24px;
+}
+
+.teacher-name {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.teacher-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.teacher-details dt {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.teacher-details dd {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Careers page (FR-20)
+   ========================================================================== */
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-card {
+  display: flex;
+  padding: 26px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.career-card:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.career-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.career-description {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.career-subtitle {
+  margin: 20px 0 10px;
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.check-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.check-list li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 2px;
+  width: 9px;
+  height: 5px;
+  border-bottom: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.chip.chip-tech {
+  border-color: transparent;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .career-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+
+  .career-card {
+    padding: 20px;
+  }
+}

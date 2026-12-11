@@ -1,0 +1,32 @@
+[
+  {
+    "id": "teacher-placeholder-1",
+    "name": "Преподаватель",
+    "position": "Информация уточняется",
+    "subject": "Информация уточняется",
+    "bio": "Информация уточняется",
+    "photo": "/images/teacher-placeholder.svg",
+    "photoAlt": "Фотография преподавателя пока не опубликована",
+    "placeholder": true
+  },
+  {
+    "id": "teacher-placeholder-2",
+    "name": "Преподаватель",
+    "position": "Информация уточняется",
+    "subject": "Информация уточняется",
+    "bio": "Информация уточняется",
+    "photo": "/images/teacher-placeholder.svg",
+    "photoAlt": "Фотография преподавателя пока не опубликована",
+    "placeholder": true
+  },
+  {
+    "id": "teacher-placeholder-3",
+    "name": "Преподаватель",
+    "position": "Информация уточняется",
+    "subject": "Информация уточняется",
+    "bio": "Информация уточняется",
+    "photo": "/images/teacher-placeholder.svg",
+    "photoAlt": "Фотография преподавателя пока не опубликована",
+    "placeholder": true
+  }
+]
