@@ -2048,3 +2048,72 @@ button:focus-visible {
     padding: 0 6px;
   }
 }
+
+/* ==========================================================================
+   Breadcrumbs (FR-07)
+   ========================================================================== */
+
+.breadcrumbs {
+  width: var(--container);
+  margin-inline: auto;
+  padding-top: clamp(20px, 3vw, 32px);
+}
+
+.breadcrumbs + .page-intro,
+.breadcrumbs + article > .page-intro {
+  padding-top: clamp(24px, 4vw, 44px);
+}
+
+.breadcrumbs-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.breadcrumbs-item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.breadcrumbs-item + .breadcrumbs-item::before {
+  margin-inline: 8px;
+  color: var(--color-line-strong);
+  content: "›";
+  content: "›" / "";
+}
+
+.breadcrumbs-link {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.breadcrumbs-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.breadcrumbs-current {
+  color: var(--color-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .breadcrumbs-list {
+    font-size: 0.82rem;
+  }
+
+  .breadcrumbs-item + .breadcrumbs-item::before {
+    margin-inline: 6px;
+  }
+}

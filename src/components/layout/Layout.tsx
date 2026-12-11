@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { stripLanguage } from '../../i18n/languages'
 import { useMessages } from '../../i18n/messages'
+import Breadcrumbs from './Breadcrumbs'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -28,7 +29,12 @@ export default function Layout({ children }: LayoutProps) {
       <div className="site-shell">
         <Header />
         <main className="page-main" id="main-content" tabIndex={-1}>
-          {children ?? <Outlet />}
+          {children ?? (
+            <>
+              <Breadcrumbs />
+              <Outlet />
+            </>
+          )}
         </main>
         <Footer />
       </div>
