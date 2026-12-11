@@ -32,10 +32,36 @@ export function findNewsItem(
 
 const formatters = new Map<Language, Intl.DateTimeFormat>()
 
+const KYRGYZ_MONTHS = [
+  'январь',
+  'февраль',
+  'март',
+  'апрель',
+  'май',
+  'июнь',
+  'июль',
+  'август',
+  'сентябрь',
+  'октябрь',
+  'ноябрь',
+  'декабрь',
+]
+
+/** Some browsers (Chrome) ship no Kyrgyz locale data; this follows the CLDR "ky" long date. */
+function formatKyrgyzDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  return `${year}-ж., ${day}-${KYRGYZ_MONTHS[month - 1]}`
+}
+
 export function formatNewsDate(isoDate: string, language: Language): string {
+  const locale = languageOptions[language].locale
+  if (language === 'ky' && Intl.DateTimeFormat.supportedLocalesOf(locale).length === 0) {
+    return formatKyrgyzDate(isoDate)
+  }
+
   let formatter = formatters.get(language)
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat(languageOptions[language].locale, {
+    formatter = new Intl.DateTimeFormat(locale, {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
