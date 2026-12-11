@@ -1,5 +1,11 @@
-import curriculumJson from './curriculum.json'
-import roadmapJson from './roadmap.json'
+import { createContent, type Localized } from '../i18n/localize'
+import type { Language } from '../i18n/languages'
+import curriculumEn from './en/curriculum.json'
+import roadmapEn from './en/roadmap.json'
+import curriculumKy from './ky/curriculum.json'
+import roadmapKy from './ky/roadmap.json'
+import curriculumRu from './ru/curriculum.json'
+import roadmapRu from './ru/roadmap.json'
 
 export type Subject = {
   id: string
@@ -34,38 +40,27 @@ export type RoadmapYear = {
   items: RoadmapItem[]
 }
 
-export type CurriculumYear = RoadmapYear & {
-  semesters: Semester[]
+export type CurriculumYear = Localized<RoadmapYear> & {
+  semesters: Localized<Semester>[]
 }
 
-export type StructureLevel = {
-  id: string
-  title: string
-  description: string
+const academicYearsSource: AcademicYear[] = curriculumRu
+const roadmapSource: RoadmapYear[] = roadmapRu
+
+const getAcademicYears = createContent(academicYearsSource, { ky: curriculumKy, en: curriculumEn })
+const getRoadmapYears = createContent(roadmapSource, { ky: roadmapKy, en: roadmapEn })
+
+const cache = new Map<Language, CurriculumYear[]>()
+
+export function getCurriculumYears(language: Language): CurriculumYear[] {
+  let years = cache.get(language)
+  if (!years) {
+    const academicYears = getAcademicYears(language)
+    years = getRoadmapYears(language).map((roadmapYear) => ({
+      ...roadmapYear,
+      semesters: academicYears.find((item) => item.year === roadmapYear.year)?.semesters ?? [],
+    }))
+    cache.set(language, years)
+  }
+  return years
 }
-
-export const curriculumStructure: StructureLevel[] = [
-  {
-    id: 'year',
-    title: 'Курс',
-    description: 'Учебный год. Каждый курс решает свои задачи и опирается на предыдущий.',
-  },
-  {
-    id: 'semester',
-    title: 'Семестр',
-    description: 'Часть учебного года, в которой изучается определённый набор дисциплин.',
-  },
-  {
-    id: 'subject',
-    title: 'Дисциплина',
-    description: 'Отдельный предмет с собственными темами, практикой и формой проверки знаний.',
-  },
-]
-
-const academicYears: AcademicYear[] = curriculumJson
-const roadmapYears: RoadmapYear[] = roadmapJson
-
-export const curriculumYears: CurriculumYear[] = roadmapYears.map((roadmapYear) => ({
-  ...roadmapYear,
-  semesters: academicYears.find((item) => item.year === roadmapYear.year)?.semesters ?? [],
-}))

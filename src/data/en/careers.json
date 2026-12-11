@@ -1,0 +1,106 @@
+{
+  "paths": [
+    {
+      "id": "frontend",
+      "title": "Frontend Developer",
+      "description": "Builds the part of websites and web applications that users see and interact with.",
+      "responsibilities": [
+        "Building interfaces from design mockups",
+        "Adding interactivity in the browser",
+        "Adapting layouts to different screens and devices",
+        "Keeping the interface fast and accessible"
+      ],
+      "skills": [
+        "HTML and CSS",
+        "JavaScript and TypeScript",
+        "Responsive layout",
+        "UX basics"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend Developer",
+      "description": "Develops the server side of applications: business logic, data storage and APIs.",
+      "responsibilities": [
+        "Designing and building APIs",
+        "Working with databases",
+        "Keeping the system secure and reliable",
+        "Optimising server performance"
+      ],
+      "skills": [
+        "Server-side programming",
+        "SQL and database design",
+        "HTTP and REST",
+        "Security basics"
+      ]
+    },
+    {
+      "id": "fullstack",
+      "title": "Full-stack Developer",
+      "description": "Works on both the client and the server side and can deliver a feature from start to finish.",
+      "responsibilities": [
+        "Building both the interface and the server logic",
+        "Connecting the client to APIs and the database",
+        "Deploying applications",
+        "Taking part in architecture decisions"
+      ],
+      "skills": [
+        "Frontend and backend development",
+        "Databases",
+        "Version control systems",
+        "Understanding of architecture"
+      ]
+    },
+    {
+      "id": "qa",
+      "title": "QA Engineer",
+      "description": "Is responsible for product quality: finds bugs before users run into them.",
+      "responsibilities": [
+        "Writing test cases and checklists",
+        "Manual and automated testing",
+        "Reporting the bugs found",
+        "Verifying fixes and regression testing"
+      ],
+      "skills": [
+        "Testing methods",
+        "Attention to detail",
+        "Programming basics",
+        "Clear problem reports"
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Developer",
+      "description": "Builds applications for smartphones and tablets.",
+      "responsibilities": [
+        "Building mobile interfaces",
+        "Working with device features",
+        "Integrating with server APIs",
+        "Preparing apps for publication"
+      ],
+      "skills": [
+        "Mobile development",
+        "UI for small screens",
+        "Working with APIs",
+        "Optimising for devices"
+      ]
+    },
+    {
+      "id": "software-engineer",
+      "title": "Software Engineer",
+      "description": "Designs and develops software systems, applying an engineering approach at every stage of the life cycle.",
+      "responsibilities": [
+        "Requirements analysis and design",
+        "Writing and reviewing code",
+        "Testing and documentation",
+        "Maintaining and developing systems"
+      ],
+      "skills": [
+        "Algorithms and data structures",
+        "Software architecture",
+        "Testing",
+        "Teamwork"
+      ]
+    }
+  ]
+}

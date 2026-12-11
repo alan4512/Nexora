@@ -1,21 +1,23 @@
-import { Link } from 'react-router-dom'
+import LocalizedLink from '../components/LocalizedLink'
 import PageIntro from '../components/PageIntro'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useMessages } from '../i18n/messages'
 
 export default function NotFoundPage() {
-  usePageTitle('Страница не найдена')
+  const messages = useMessages()
+  usePageTitle(messages.notFound.title)
 
   return (
     <>
       <PageIntro
-        eyebrow="Ошибка 404"
-        title="Страница не найдена"
-        lead="Возможно, адрес введён с ошибкой или страница была перемещена."
+        eyebrow={messages.notFound.eyebrow}
+        title={messages.notFound.title}
+        lead={messages.notFound.lead}
       />
       <section className="page-section">
-        <Link className="button button-primary" to="/">
-          На главную
-        </Link>
+        <LocalizedLink className="button button-primary" to="/">
+          {messages.actions.toHome}
+        </LocalizedLink>
       </section>
     </>
   )

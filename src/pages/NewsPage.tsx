@@ -1,22 +1,25 @@
 import NewsCard from '../components/NewsCard'
 import PageIntro from '../components/PageIntro'
-import { newsItems } from '../data/news'
+import { getNewsItems } from '../data/news'
+import { getPageContent } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function NewsPage() {
-  usePageTitle('Новости и события')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.news)
+
+  const page = getPageContent(language).news
 
   return (
     <>
-      <PageIntro
-        eyebrow="Новости и события"
-        title="Жизнь направления"
-        lead="Новости и мероприятия направления. Пока здесь только демонстрационные записи с меткой «Пример» — настоящие материалы появятся после подтверждения колледжем."
-      />
+      <PageIntro {...page.intro} />
 
-      <section className="page-section" aria-label="Список новостей и событий">
+      <section className="page-section" aria-label={page.listLabel.text}>
         <ul className="news-list">
-          {newsItems.map((item) => (
+          {getNewsItems(language).map((item) => (
             <NewsCard key={item.id} item={item} />
           ))}
         </ul>

@@ -1,0 +1,26 @@
+{
+  "hero": {
+    "eyebrow": "Programme information website",
+    "tagline": "From an engineering idea to a reliable software solution.",
+    "description": "Everything about the Software Engineering programme in one place: what students study, which technologies they use, what projects they build and how to apply."
+  },
+  "lifecycle": {
+    "title": "Development life cycle",
+    "stages": [
+      { "id": "requirements", "title": "Requirements", "detail": "Understand the problem" },
+      { "id": "architecture", "title": "Architecture", "detail": "Design the solution" },
+      { "id": "development", "title": "Development", "detail": "Build the product" },
+      { "id": "testing", "title": "Testing", "detail": "Check the quality" }
+    ],
+    "footer": "The order matters"
+  },
+  "approach": {
+    "eyebrow": "Engineering approach",
+    "title": "First understand the problem. Then design. Only after that, write code.",
+    "text": "A strong software solution starts not with lines of code, but with clear goals, well-reasoned decisions and careful checking of the result."
+  },
+  "cta": {
+    "title": "Want to learn more about the programme?",
+    "text": "See what students study, how the curriculum is organised and what you need to apply."
+  }
+}

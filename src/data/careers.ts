@@ -1,4 +1,7 @@
-import careersJson from './careers.json'
+import { createContent } from '../i18n/localize'
+import en from './en/careers.json'
+import ky from './ky/careers.json'
+import ru from './ru/careers.json'
 
 export type CareerPath = {
   id: string
@@ -28,4 +31,6 @@ export type CareersContent = {
   internships: Internship[]
 }
 
-export const careersContent: CareersContent = careersJson
+const source: CareersContent = ru
+
+export const getCareersContent = createContent(source, { ky, en })

@@ -1,0 +1,15 @@
+{
+  "groups": [
+    {
+      "id": "language",
+      "title": "Programming languages",
+      "description": "Languages students use to write programs."
+    },
+    {
+      "id": "tool",
+      "title": "Tools",
+      "description": "Development environments, version control systems and other engineering tools."
+    }
+  ],
+  "items": []
+}

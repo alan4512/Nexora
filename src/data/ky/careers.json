@@ -1,0 +1,28 @@
+{
+  "paths": [
+    {
+      "id": "frontend",
+      "title": "Frontend Developer"
+    },
+    {
+      "id": "backend",
+      "title": "Backend Developer"
+    },
+    {
+      "id": "fullstack",
+      "title": "Full-stack Developer"
+    },
+    {
+      "id": "qa",
+      "title": "QA Engineer"
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile Developer"
+    },
+    {
+      "id": "software-engineer",
+      "title": "Software Engineer"
+    }
+  ]
+}

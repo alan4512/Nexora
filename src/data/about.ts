@@ -1,4 +1,7 @@
-import aboutJson from './about.json'
+import { createContent } from '../i18n/localize'
+import en from './en/about.json'
+import ky from './ky/about.json'
+import ru from './ru/about.json'
 
 export type AboutItem = {
   id: string
@@ -28,4 +31,6 @@ export type AboutContent = {
   }
 }
 
-export const aboutContent: AboutContent = aboutJson
+const source: AboutContent = ru
+
+export const getAboutContent = createContent(source, { ky, en })

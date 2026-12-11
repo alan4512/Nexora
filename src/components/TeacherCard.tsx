@@ -1,20 +1,35 @@
 import type { Teacher } from '../data/teachers'
+import type { LText, Localized } from '../i18n/localize'
+import { useMessages } from '../i18n/messages'
 import Heading, { type HeadingLevel } from './Heading'
+import Text from './Text'
 
 type TeacherCardProps = {
-  teacher: Teacher
+  teacher: Localized<Teacher>
   headingLevel?: HeadingLevel
 }
 
+function Detail({ label, value }: { label: string; value: LText }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd className={value.placeholder ? 'teacher-value placeholder' : 'teacher-value'}>
+        <Text value={value} />
+      </dd>
+    </div>
+  )
+}
+
 export default function TeacherCard({ teacher, headingLevel = 2 }: TeacherCardProps) {
-  const valueClass = teacher.placeholder ? 'teacher-value placeholder' : 'teacher-value'
+  const messages = useMessages()
 
   return (
     <li className="teacher-card">
       <img
         className="teacher-photo"
         src={teacher.photo}
-        alt={teacher.photoAlt}
+        alt={teacher.photoAlt.text}
+        lang={teacher.photoAlt.lang}
         width={480}
         height={480}
         loading="lazy"
@@ -22,21 +37,12 @@ export default function TeacherCard({ teacher, headingLevel = 2 }: TeacherCardPr
       />
       <div className="teacher-body">
         <Heading level={headingLevel} className="teacher-name">
-          {teacher.name}
+          <Text value={teacher.name} />
         </Heading>
         <dl className="teacher-details">
-          <div>
-            <dt>Должность</dt>
-            <dd className={valueClass}>{teacher.position}</dd>
-          </div>
-          <div>
-            <dt>Специализация</dt>
-            <dd className={valueClass}>{teacher.subject}</dd>
-          </div>
-          <div>
-            <dt>Биография</dt>
-            <dd className={valueClass}>{teacher.bio}</dd>
-          </div>
+          <Detail label={messages.teachers.position} value={teacher.position} />
+          <Detail label={messages.teachers.subject} value={teacher.subject} />
+          <Detail label={messages.teachers.bio} value={teacher.bio} />
         </dl>
       </div>
     </li>

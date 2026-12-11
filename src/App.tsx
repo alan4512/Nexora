@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
-import Layout from './components/layout/Layout'
+import LanguageRoute, { RootRedirect } from './components/layout/LanguageRoute'
 import AboutPage from './pages/AboutPage'
 import AdmissionPage from './pages/AdmissionPage'
 import CareersPage from './pages/CareersPage'
@@ -16,7 +16,8 @@ import TechnologiesPage from './pages/TechnologiesPage'
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route index element={<RootRedirect />} />
+      <Route path=":lang" element={<LanguageRoute />}>
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="curriculum" element={<CurriculumPage />} />

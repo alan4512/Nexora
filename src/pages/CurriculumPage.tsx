@@ -1,36 +1,44 @@
-import { Link } from 'react-router-dom'
 import CurriculumRoadmap from '../components/CurriculumRoadmap'
+import LocalizedLink from '../components/LocalizedLink'
 import PageIntro from '../components/PageIntro'
 import SectionHeading from '../components/SectionHeading'
-import { curriculumStructure, curriculumYears } from '../data/curriculum'
+import Text from '../components/Text'
+import { getCurriculumYears } from '../data/curriculum'
+import { getPageContent } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function CurriculumPage() {
-  usePageTitle('Учебный план')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.curriculum)
+
+  const page = getPageContent(language).curriculum
 
   return (
     <>
-      <PageIntro
-        eyebrow="Учебный план"
-        title="Что изучают по курсам"
-        lead="Интерактивная дорожная карта обучения: выберите курс, чтобы увидеть его этапы и дисциплины по семестрам. Официальный учебный план пока не опубликован, поэтому карточки дисциплин — демонстрационные и отмечены меткой «Пример»."
-      />
+      <PageIntro {...page.intro} />
 
       <section className="content-section" aria-labelledby="curriculum-structure-title">
         <SectionHeading
           id="curriculum-structure-title"
-          eyebrow="Структура"
-          title="Как устроено обучение"
-          intro="Учебный план строится по уровням: от курса к семестру и от семестра к отдельным дисциплинам. Общая продолжительность обучения уточняется."
+          eyebrow={page.structure.eyebrow}
+          title={page.structure.title}
+          intro={page.structure.intro}
         />
         <ol className="structure-flow">
-          {curriculumStructure.map((level, index) => (
+          {page.structure.levels.map((level, index) => (
             <li className="structure-step" key={level.id}>
               <span className="structure-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 className="structure-title">{level.title}</h3>
-              <p className="structure-text">{level.description}</p>
+              <h3 className="structure-title">
+                <Text value={level.title} />
+              </h3>
+              <p className="structure-text">
+                <Text value={level.description} />
+              </p>
             </li>
           ))}
         </ol>
@@ -39,22 +47,24 @@ export default function CurriculumPage() {
       <section className="content-section" aria-labelledby="roadmap-title">
         <SectionHeading
           id="roadmap-title"
-          eyebrow="Дорожная карта"
-          title="Обучение по курсам"
-          intro="Переключайте курсы, чтобы посмотреть этапы года и дисциплины каждого семестра."
+          eyebrow={page.roadmap.eyebrow}
+          title={page.roadmap.title}
+          intro={page.roadmap.intro}
         />
-        <CurriculumRoadmap years={curriculumYears} />
+        <CurriculumRoadmap years={getCurriculumYears(language)} note={page.roadmap.demoNote} />
       </section>
 
-      <section className="page-section page-cta" aria-label="Дальнейшие шаги">
-        <p>Хотите узнать, какие технологии используются в обучении?</p>
+      <section className="page-section page-cta" aria-label={page.cta.label.text}>
+        <p>
+          <Text value={page.cta.text} />
+        </p>
         <div className="page-cta-actions">
-          <Link className="button button-primary" to="/technologies">
-            Технологии
-          </Link>
-          <Link className="button button-secondary" to="/admission">
-            Поступление
-          </Link>
+          <LocalizedLink className="button button-primary" to="/technologies">
+            {messages.nav.technologies}
+          </LocalizedLink>
+          <LocalizedLink className="button button-secondary" to="/admission">
+            {messages.nav.admission}
+          </LocalizedLink>
         </div>
       </section>
     </>

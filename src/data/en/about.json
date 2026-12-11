@@ -1,0 +1,62 @@
+{
+  "definition": {
+    "paragraphs": [
+      "Software engineering is an engineering discipline about building software systematically: from understanding the problem to maintaining the finished product.",
+      "It combines programming, design, testing and project management. The goal is not just working code, but a reliable, understandable solution that can be maintained and extended for years."
+    ],
+    "principles": [
+      { "id": "requirements", "title": "Clear requirements", "description": "First understand what problem the product solves and for whom." },
+      { "id": "design", "title": "Reasoned design", "description": "Choose the architecture deliberately, not by chance." },
+      { "id": "quality", "title": "Quality checks", "description": "Test the solution at every stage, not only at the end." },
+      { "id": "teamwork", "title": "Teamwork", "description": "Follow shared rules so that every team member understands the project." }
+    ]
+  },
+  "engineerTasks": [
+    { "id": "analyze", "title": "Analyses the problem", "description": "Finds out what users and clients need and turns it into clear requirements." },
+    { "id": "design", "title": "Designs the solution", "description": "Plans the architecture, the data structure and how the parts of the system work together." },
+    { "id": "develop", "title": "Writes code", "description": "Implements features so that the code is easy to read, review and change." },
+    { "id": "test", "title": "Checks quality", "description": "Writes tests, looks for bugs and makes sure changes do not break what already works." },
+    { "id": "collaborate", "title": "Works in a team", "description": "Discusses decisions, reviews code and uses version control systems." },
+    { "id": "maintain", "title": "Develops the product", "description": "Fixes bugs, improves performance and adds new features." }
+  ],
+  "lifecycle": [
+    { "id": "requirements", "title": "Requirements analysis", "description": "Collecting and describing what the system must do and which constraints it must meet." },
+    { "id": "design", "title": "Design", "description": "Choosing the architecture and designing modules, interfaces and data structures." },
+    { "id": "implementation", "title": "Development", "description": "Writing code according to the agreed design and the team's rules." },
+    { "id": "testing", "title": "Testing", "description": "Checking that the product works correctly and meets the requirements." },
+    { "id": "deployment", "title": "Deployment", "description": "Releasing the product so that real users can use it." },
+    { "id": "maintenance", "title": "Maintenance", "description": "Supporting the product after release: fixing bugs and developing it further." }
+  ],
+  "skillGroups": [
+    {
+      "id": "technical",
+      "title": "Technical skills",
+      "skills": [
+        "Algorithms and data structures",
+        "Programming",
+        "Databases",
+        "Software architecture",
+        "Testing",
+        "Version control systems"
+      ]
+    },
+    {
+      "id": "soft",
+      "title": "Soft skills",
+      "skills": [
+        "Logical thinking",
+        "Teamwork",
+        "Communication",
+        "Time management",
+        "Self-learning",
+        "Attention to detail"
+      ]
+    }
+  ],
+  "importance": [
+    { "id": "everyday", "title": "Everyday life", "description": "Banking apps, online learning, communication and transport all run on software." },
+    { "id": "business", "title": "Business and government", "description": "Organisations move their processes online and need reliable systems." },
+    { "id": "reliability", "title": "Reliability and security", "description": "Software errors can be costly, so an engineering approach to quality matters." },
+    { "id": "innovation", "title": "New technologies", "description": "Artificial intelligence, cloud services and the Internet of Things rely on high-quality development." }
+  ]
+}

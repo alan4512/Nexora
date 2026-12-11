@@ -1,0 +1,27 @@
+{
+  "categories": [
+    { "id": "web", "name": "Web applications" },
+    { "id": "mobile", "name": "Mobile applications" },
+    { "id": "tools", "name": "Software tools" }
+  ],
+  "projects": [
+    {
+      "id": "example-project-1",
+      "title": "Example project 1",
+      "description": "A demo card. It shows what a student project will look like in the gallery.",
+      "imageAlt": "Placeholder: the project image will appear later"
+    },
+    {
+      "id": "example-project-2",
+      "title": "Example project 2",
+      "description": "A demo card. Real projects are published only after authorship is confirmed.",
+      "imageAlt": "Placeholder: the project image will appear later"
+    },
+    {
+      "id": "example-project-3",
+      "title": "Example project 3",
+      "description": "A demo card. The title, description and image are examples, not information about real work.",
+      "imageAlt": "Placeholder: the project image will appear later"
+    }
+  ]
+}

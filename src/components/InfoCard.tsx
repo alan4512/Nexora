@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import Heading, { type HeadingLevel } from './Heading'
+import Text, { type Content } from './Text'
 
 type InfoCardProps = {
-  title: string
+  title: Content
   headingLevel?: HeadingLevel
   children: ReactNode
 }
@@ -12,7 +13,7 @@ export default function InfoCard({ title, headingLevel = 2, children }: InfoCard
   return (
     <li className="info-card">
       <Heading level={headingLevel} className="info-card-title">
-        {title}
+        <Text value={title} />
       </Heading>
       <div className="info-card-body">{children}</div>
     </li>

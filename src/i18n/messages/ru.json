@@ -1,0 +1,54 @@
+{
+  "skipLink": "Перейти к содержимому",
+  "brandHome": "Nexora — главная",
+  "menu": { "open": "Открыть меню", "close": "Закрыть меню" },
+  "mainNavigation": "Основная навигация",
+  "languageSwitcher": "Выбор языка",
+  "nav": {
+    "home": "Главная",
+    "about": "О направлении",
+    "curriculum": "Учебный план",
+    "technologies": "Технологии",
+    "teachers": "Преподаватели",
+    "careers": "Карьера",
+    "projects": "Проекты студентов",
+    "news": "Новости и события",
+    "admission": "Поступление",
+    "contacts": "Контакты"
+  },
+  "footer": { "project": "Финальный проект по программной инженерии" },
+  "breadcrumbs": "Навигационная цепочка",
+  "backToTop": "Наверх",
+  "actions": {
+    "apply": "Поступить",
+    "toContacts": "Перейти к контактам",
+    "toHome": "На главную",
+    "allTechnologies": "Все технологии",
+    "allProjects": "Все проекты",
+    "allNews": "Все новости",
+    "backToNews": "Все новости и события"
+  },
+  "news": {
+    "types": { "news": "Новость", "event": "Событие" },
+    "notFoundTitle": "Материал не найден",
+    "notFoundLead": "Такой новости или события нет. Возможно, адрес введён с ошибкой."
+  },
+  "notFound": {
+    "eyebrow": "Ошибка 404",
+    "title": "Страница не найдена",
+    "lead": "Возможно, адрес введён с ошибкой или страница была перемещена."
+  },
+  "curriculum": {
+    "yearSwitcher": "Выбор курса",
+    "stages": "Этапы курса",
+    "semester": "Семестр {number}"
+  },
+  "teachers": { "position": "Должность", "subject": "Специализация", "bio": "Биография" },
+  "careers": {
+    "responsibilities": "Основные обязанности",
+    "skills": "Необходимые навыки",
+    "technologies": "Примеры технологий"
+  },
+  "contacts": { "address": "Адрес", "map": "Карта", "mapLabel": "Карта: расположение уточняется" },
+  "projects": { "provisional": "Категории предварительные." }
+}

@@ -1,7 +1,9 @@
+import Text, { type Content } from './Text'
+
 type FeatureCardProps = {
   number: number
-  title: string
-  description: string
+  title: Content
+  description: Content
 }
 
 /** Numbered card for a short reason or principle. */
@@ -12,8 +14,12 @@ export default function FeatureCard({ number, title, description }: FeatureCardP
         {String(number).padStart(2, '0')}
       </span>
       <div>
-        <h3 className="feature-title">{title}</h3>
-        <p className="feature-description">{description}</p>
+        <h3 className="feature-title">
+          <Text value={title} />
+        </h3>
+        <p className="feature-description">
+          <Text value={description} />
+        </p>
       </div>
     </li>
   )

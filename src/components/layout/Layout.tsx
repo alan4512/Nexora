@@ -1,26 +1,34 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { stripLanguage } from '../../i18n/languages'
+import { useMessages } from '../../i18n/messages'
 import Footer from './Footer'
 import Header from './Header'
 
-export default function Layout() {
-  const { pathname } = useLocation()
+type LayoutProps = {
+  children?: ReactNode
+}
 
-  // A new route should start at the top of the page, like a normal page load.
+export default function Layout({ children }: LayoutProps) {
+  const { pathname } = useLocation()
+  const pagePath = stripLanguage(pathname)
+  const messages = useMessages()
+
+  // A new page starts at the top; switching only the language keeps the position.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pagePath])
 
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Перейти к содержимому
+        {messages.skipLink}
       </a>
 
       <div className="site-shell">
         <Header />
         <main className="page-main" id="main-content" tabIndex={-1}>
-          <Outlet />
+          {children ?? <Outlet />}
         </main>
         <Footer />
       </div>

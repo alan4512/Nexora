@@ -1,4 +1,7 @@
-import reasonsJson from './reasons.json'
+import { createContent } from '../i18n/localize'
+import en from './en/reasons.json'
+import ky from './ky/reasons.json'
+import ru from './ru/reasons.json'
 
 export type Reason = {
   id: string
@@ -6,4 +9,6 @@ export type Reason = {
   description: string
 }
 
-export const reasons: Reason[] = reasonsJson
+const source: Reason[] = ru
+
+export const getReasons = createContent(source, { ky, en })

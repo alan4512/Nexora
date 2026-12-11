@@ -1,4 +1,8 @@
-import newsJson from './news.json'
+import { createContent, type Localized } from '../i18n/localize'
+import { languageOptions, type Language } from '../i18n/languages'
+import en from './en/news.json'
+import ky from './ky/news.json'
+import ru from './ru/news.json'
 
 export type NewsType = 'news' | 'event'
 
@@ -14,26 +18,29 @@ export type NewsItem = {
   demo?: boolean
 }
 
-export const newsTypeLabels: Record<NewsType, string> = {
-  news: 'Новость',
-  event: 'Событие',
-}
+const source: NewsItem[] = (ru as NewsItem[]).toSorted((a, b) => b.date.localeCompare(a.date))
 
 /** All news and events, newest first. */
-export const newsItems: NewsItem[] = (newsJson as NewsItem[]).toSorted((a, b) =>
-  b.date.localeCompare(a.date),
-)
+export const getNewsItems = createContent(source, { ky, en })
 
-export function findNewsItem(id: string | undefined): NewsItem | undefined {
-  return newsItems.find((item) => item.id === id)
+export function findNewsItem(
+  language: Language,
+  id: string | undefined,
+): Localized<NewsItem> | undefined {
+  return getNewsItems(language).find((item) => item.id === id)
 }
 
-const dateFormatter = new Intl.DateTimeFormat('ru-RU', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-})
+const formatters = new Map<Language, Intl.DateTimeFormat>()
 
-export function formatNewsDate(isoDate: string): string {
-  return dateFormatter.format(new Date(`${isoDate}T00:00:00`))
+export function formatNewsDate(isoDate: string, language: Language): string {
+  let formatter = formatters.get(language)
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(languageOptions[language].locale, {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+    formatters.set(language, formatter)
+  }
+  return formatter.format(new Date(`${isoDate}T00:00:00`))
 }

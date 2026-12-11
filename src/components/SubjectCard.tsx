@@ -1,9 +1,11 @@
 import type { Subject } from '../data/curriculum'
+import type { Localized } from '../i18n/localize'
 import DemoLabel from './DemoLabel'
 import Placeholder from './Placeholder'
+import Text from './Text'
 
 type SubjectCardProps = {
-  subject: Subject
+  subject: Localized<Subject>
 }
 
 export default function SubjectCard({ subject }: SubjectCardProps) {
@@ -13,9 +15,13 @@ export default function SubjectCard({ subject }: SubjectCardProps) {
         <span className="subject-icon" aria-hidden="true" />
         {subject.demo ? <DemoLabel /> : null}
       </p>
-      <p className="subject-name">{subject.name}</p>
+      <p className="subject-name">
+        <Text value={subject.name} />
+      </p>
       {subject.description ? (
-        <p className="subject-description">{subject.description}</p>
+        <p className="subject-description">
+          <Text value={subject.description} />
+        </p>
       ) : (
         <Placeholder />
       )}

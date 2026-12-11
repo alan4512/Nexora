@@ -1,32 +1,30 @@
-import { Link } from 'react-router-dom'
 import CareerCard from '../components/CareerCard'
 import InfoCard from '../components/InfoCard'
+import LocalizedLink from '../components/LocalizedLink'
 import PageIntro from '../components/PageIntro'
 import Placeholder from '../components/Placeholder'
 import SectionHeading from '../components/SectionHeading'
-import { careersContent } from '../data/careers'
+import Text from '../components/Text'
+import { getCareersContent } from '../data/careers'
+import { getPageContent } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function CareersPage() {
-  usePageTitle('Карьера')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.careers)
 
-  const { paths, partners, internships } = careersContent
+  const page = getPageContent(language).careers
+  const { paths, partners, internships } = getCareersContent(language)
 
   return (
     <>
-      <PageIntro
-        eyebrow="Карьера"
-        title="Куда расти в IT"
-        lead="Профессии, в которых применяются знания программной инженерии. Здесь описаны направления в целом: страница не обещает трудоустройство и не описывает конкретные вакансии."
-      />
+      <PageIntro {...page.intro} />
 
       <section className="content-section" aria-labelledby="careers-paths-title">
-        <SectionHeading
-          id="careers-paths-title"
-          eyebrow="Направления"
-          title="Карьерные пути"
-          intro="Обязанности и технологии приведены как типичные примеры. В разных компаниях они могут отличаться."
-        />
+        <SectionHeading id="careers-paths-title" {...page.paths} />
         <ul className="career-grid">
           {paths.map((path) => (
             <CareerCard key={path.id} path={path} />
@@ -37,30 +35,35 @@ export default function CareersPage() {
       <section className="content-section" aria-labelledby="careers-college-title">
         <SectionHeading
           id="careers-college-title"
-          eyebrow="Engineering College"
-          title="Партнёры и стажировки"
-          intro="Названия компаний и сведения о стажировках публикуются только после подтверждения и разрешения колледжа."
+          eyebrow={page.college.eyebrow}
+          title={page.college.title}
+          intro={page.college.intro}
         />
         <ul className="info-grid home-grid">
-          <InfoCard title="Компании-партнёры" headingLevel={3}>
+          <InfoCard title={page.college.partners} headingLevel={3}>
             {partners.length === 0 ? (
               <Placeholder />
             ) : (
               <ul className="plain-list">
                 {partners.map((partner) => (
-                  <li key={partner.id}>{partner.name}</li>
+                  <li key={partner.id}>
+                    <Text value={partner.name} />
+                  </li>
                 ))}
               </ul>
             )}
           </InfoCard>
-          <InfoCard title="Стажировки" headingLevel={3}>
+          <InfoCard title={page.college.internships} headingLevel={3}>
             {internships.length === 0 ? (
               <Placeholder />
             ) : (
               <ul className="plain-list">
                 {internships.map((internship) => (
                   <li key={internship.id}>
-                    <strong>{internship.title}.</strong> {internship.description}
+                    <strong>
+                      <Text value={internship.title} />.
+                    </strong>{' '}
+                    <Text value={internship.description} />
                   </li>
                 ))}
               </ul>
@@ -69,15 +72,17 @@ export default function CareersPage() {
         </ul>
       </section>
 
-      <section className="page-section page-cta" aria-label="Дальнейшие шаги">
-        <p>Начните с главного — узнайте, что изучают на направлении.</p>
+      <section className="page-section page-cta" aria-label={page.cta.label.text}>
+        <p>
+          <Text value={page.cta.text} />
+        </p>
         <div className="page-cta-actions">
-          <Link className="button button-primary" to="/curriculum">
-            Учебный план
-          </Link>
-          <Link className="button button-secondary" to="/technologies">
-            Технологии
-          </Link>
+          <LocalizedLink className="button button-primary" to="/curriculum">
+            {messages.nav.curriculum}
+          </LocalizedLink>
+          <LocalizedLink className="button button-secondary" to="/technologies">
+            {messages.nav.technologies}
+          </LocalizedLink>
         </div>
       </section>
     </>

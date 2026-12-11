@@ -1,0 +1,22 @@
+[
+  {
+    "id": "clear-requirements",
+    "title": "Clear requirements",
+    "description": "We define the problem, the audience and the expected result before development starts."
+  },
+  {
+    "id": "solid-architecture",
+    "title": "Well-designed architecture",
+    "description": "We separate responsibilities and choose solutions that are easy to explain and extend."
+  },
+  {
+    "id": "maintainable-code",
+    "title": "Maintainable code",
+    "description": "We build a clear project foundation where changes are easier to make and bugs are easier to find."
+  },
+  {
+    "id": "verifiable-quality",
+    "title": "Verifiable quality",
+    "description": "We check how the system behaves and judge the result, not just the fact that code was written."
+  }
+]

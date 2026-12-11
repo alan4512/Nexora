@@ -1,27 +1,31 @@
 import PageIntro from '../components/PageIntro'
 import ProjectCard from '../components/ProjectCard'
-import { findProjectCategory, projects } from '../data/projects'
+import { getPageContent } from '../data/pages'
+import { findProjectCategory, getProjectsData } from '../data/projects'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function ProjectsPage() {
-  usePageTitle('Проекты студентов')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.projects)
+
+  const page = getPageContent(language).projects
+  const { categories, projects } = getProjectsData(language)
 
   return (
     <>
-      <PageIntro
-        eyebrow="Проекты студентов"
-        title="Что создают студенты"
-        lead="Галерея студенческих проектов. Пока здесь демонстрационные карточки с меткой «Пример»: настоящие проекты публикуются только после подтверждения авторства и разрешения на публикацию."
-      />
+      <PageIntro {...page.intro} />
 
-      <section className="page-section" aria-label="Галерея проектов">
-        <p className="section-note">Категории предварительные.</p>
+      <section className="page-section" aria-label={page.listLabel.text}>
+        <p className="section-note">{messages.projects.provisional}</p>
         <ul className="info-grid">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}
-              category={findProjectCategory(project.categoryId)}
+              category={findProjectCategory(categories, project.categoryId)}
             />
           ))}
         </ul>

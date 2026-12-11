@@ -1,26 +1,29 @@
 import InfoCard from '../components/InfoCard'
 import PageIntro from '../components/PageIntro'
 import Placeholder from '../components/Placeholder'
+import { getPageContent } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function ContactsPage() {
-  usePageTitle('Контакты')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.contacts)
+
+  const page = getPageContent(language).contacts
 
   return (
     <>
-      <PageIntro
-        eyebrow="Контакты"
-        title="Как связаться с колледжем"
-        lead="Адрес, карта и другие контактные данные появятся после подтверждения колледжем."
-      />
+      <PageIntro {...page.intro} />
 
-      <section className="page-section" aria-label="Контактные данные">
+      <section className="page-section" aria-label={page.listLabel.text}>
         <ul className="info-grid">
-          <InfoCard title="Адрес">
+          <InfoCard title={messages.contacts.address}>
             <Placeholder />
           </InfoCard>
-          <InfoCard title="Карта">
-            <div className="map-placeholder" role="img" aria-label="Карта: расположение уточняется">
+          <InfoCard title={messages.contacts.map}>
+            <div className="map-placeholder" role="img" aria-label={messages.contacts.mapLabel}>
               <Placeholder />
             </div>
           </InfoCard>

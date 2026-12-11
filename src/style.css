@@ -1967,3 +1967,84 @@ button:focus-visible {
     padding: 0 16px 18px;
   }
 }
+
+/* ==========================================================================
+   Language switcher and translation fallback (FR-09, FR-12)
+   ========================================================================== */
+
+.lang-switcher-list {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: calc(var(--radius-control) + 3px);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.lang-option {
+  min-width: 44px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.lang-option:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.lang-option.is-current {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.translation-note {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 4px;
+  padding: 0 8px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.7;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .lang-switcher {
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    gap: 4px 10px;
+  }
+
+  .lang-option {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 6px;
+  }
+}

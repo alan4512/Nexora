@@ -1,4 +1,7 @@
-import technologiesJson from './technologies.json'
+import { createContent } from '../i18n/localize'
+import en from './en/technologies.json'
+import ky from './ky/technologies.json'
+import ru from './ru/technologies.json'
 
 export type TechnologyType = 'language' | 'tool'
 
@@ -22,10 +25,6 @@ type TechnologiesData = {
   items: Technology[]
 }
 
-const data = technologiesJson as TechnologiesData
+const source = ru as TechnologiesData
 
-export const technologyGroups = data.groups
-
-export function technologiesOfType(type: TechnologyType): Technology[] {
-  return data.items.filter((item) => item.type === type)
-}
+export const getTechnologies = createContent(source, { ky, en })

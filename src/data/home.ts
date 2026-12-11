@@ -1,4 +1,7 @@
-import homeJson from './home.json'
+import { createContent } from '../i18n/localize'
+import en from './en/home.json'
+import ky from './ky/home.json'
+import ru from './ru/home.json'
 
 export type LifecycleStage = {
   id: string
@@ -28,4 +31,6 @@ export type HomeContent = {
   }
 }
 
-export const homeContent: HomeContent = homeJson
+const source: HomeContent = ru
+
+export const getHomeContent = createContent(source, { ky, en })

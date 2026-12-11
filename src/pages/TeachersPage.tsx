@@ -1,37 +1,42 @@
-import { Link } from 'react-router-dom'
+import LocalizedLink from '../components/LocalizedLink'
 import PageIntro from '../components/PageIntro'
 import TeacherCard from '../components/TeacherCard'
-import { teachers } from '../data/teachers'
+import Text from '../components/Text'
+import { getPageContent } from '../data/pages'
+import { getTeachers } from '../data/teachers'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function TeachersPage() {
-  usePageTitle('Преподаватели')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.teachers)
+
+  const page = getPageContent(language).teachers
 
   return (
     <>
-      <PageIntro
-        eyebrow="Преподаватели"
-        title="Кто преподаёт на направлении"
-        lead="Карточки преподавателей: фотография, имя, должность, специализация и краткая биография. Сведения публикуются только после подтверждения колледжем и согласия преподавателей."
-      />
+      <PageIntro {...page.intro} />
 
-      <section className="page-section" aria-label="Карточки преподавателей">
+      <section className="page-section" aria-label={page.listLabel.text}>
         <p className="section-note">
-          Пока здесь показаны карточки-заполнители. Их количество не отражает реальный состав
-          преподавателей.
+          <Text value={page.note} />
         </p>
         <ul className="info-grid teacher-grid">
-          {teachers.map((teacher) => (
+          {getTeachers(language).map((teacher) => (
             <TeacherCard key={teacher.id} teacher={teacher} />
           ))}
         </ul>
       </section>
 
-      <section className="page-section page-cta" aria-label="Связаться с колледжем">
-        <p>Хотите узнать больше о преподавателях направления?</p>
-        <Link className="button button-primary" to="/contacts">
-          Перейти к контактам
-        </Link>
+      <section className="page-section page-cta" aria-label={page.cta.label.text}>
+        <p>
+          <Text value={page.cta.text} />
+        </p>
+        <LocalizedLink className="button button-primary" to="/contacts">
+          {messages.actions.toContacts}
+        </LocalizedLink>
       </section>
     </>
   )

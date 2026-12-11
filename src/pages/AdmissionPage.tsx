@@ -1,46 +1,41 @@
-import { Link } from 'react-router-dom'
 import InfoCard from '../components/InfoCard'
+import LocalizedLink from '../components/LocalizedLink'
 import PageIntro from '../components/PageIntro'
 import Placeholder from '../components/Placeholder'
+import Text from '../components/Text'
+import { getPageContent } from '../data/pages'
 import { usePageTitle } from '../hooks/usePageTitle'
-
-/** The seven sections of the Admission page, in the order of SRS FR-26. */
-const admissionSections = [
-  'Сроки приёма документов',
-  'Требования к поступающим',
-  'Необходимые документы',
-  'Этапы поступления',
-  'Бюджетные и платные места',
-  'Стоимость обучения',
-  'Контакты приёмной комиссии',
-]
+import { useLanguage } from '../i18n/LanguageContext'
+import { useMessages } from '../i18n/messages'
 
 export default function AdmissionPage() {
-  usePageTitle('Поступление')
+  const language = useLanguage()
+  const messages = useMessages()
+  usePageTitle(messages.nav.admission)
+
+  const page = getPageContent(language).admission
 
   return (
     <>
-      <PageIntro
-        eyebrow="Поступление"
-        title="Как поступить на направление"
-        lead="Здесь будет собрана информация о поступлении. Сведения публикуются только после подтверждения приёмной комиссией колледжа. Подать заявление через сайт нельзя."
-      />
+      <PageIntro {...page.intro} />
 
-      <section className="page-section" aria-label="Информация о поступлении">
+      <section className="page-section" aria-label={page.listLabel.text}>
         <ul className="info-grid">
-          {admissionSections.map((title) => (
-            <InfoCard key={title} title={title}>
+          {page.sections.map((section) => (
+            <InfoCard key={section.id} title={section.title}>
               <Placeholder />
             </InfoCard>
           ))}
         </ul>
       </section>
 
-      <section className="page-section page-cta" aria-label="Остались вопросы">
-        <p>Остались вопросы о поступлении?</p>
-        <Link className="button button-primary" to="/contacts">
-          Перейти к контактам
-        </Link>
+      <section className="page-section page-cta" aria-label={page.cta.label.text}>
+        <p>
+          <Text value={page.cta.text} />
+        </p>
+        <LocalizedLink className="button button-primary" to="/contacts">
+          {messages.actions.toContacts}
+        </LocalizedLink>
       </section>
     </>
   )

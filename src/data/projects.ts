@@ -1,4 +1,7 @@
-import projectsJson from './projects.json'
+import { createContent, type Localized } from '../i18n/localize'
+import en from './en/projects.json'
+import ky from './ky/projects.json'
+import ru from './ru/projects.json'
 
 export type ProjectCategory = {
   id: string
@@ -21,11 +24,13 @@ type ProjectsData = {
   projects: Project[]
 }
 
-const data: ProjectsData = projectsJson
+const source: ProjectsData = ru
 
-export const projectCategories = data.categories
-export const projects = data.projects
+export const getProjectsData = createContent(source, { ky, en })
 
-export function findProjectCategory(id: string): ProjectCategory | undefined {
-  return projectCategories.find((category) => category.id === id)
+export function findProjectCategory(
+  categories: Localized<ProjectCategory>[],
+  id: string,
+): Localized<ProjectCategory> | undefined {
+  return categories.find((category) => category.id === id)
 }

@@ -1,0 +1,199 @@
+{
+  "home": {
+    "reasons": {
+      "eyebrow": "Why this programme",
+      "title": "Quality is built in at every stage.",
+      "intro": "Software engineering helps turn a good idea into a clear, reliable solution that can keep growing."
+    },
+    "technologies": {
+      "eyebrow": "Technologies",
+      "title": "Languages and tools",
+      "intro": "The list of technologies taught in the programme will be published after the college confirms it."
+    },
+    "projects": {
+      "eyebrow": "Student projects",
+      "title": "Study projects",
+      "intro": "For now these are demo cards marked «Пример» (example). Real work will appear once authorship is confirmed."
+    },
+    "news": {
+      "eyebrow": "News and events",
+      "title": "Latest news"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "intro": "Answers to common questions about the programme. Information the college has not confirmed yet is marked as pending."
+    }
+  },
+  "about": {
+    "intro": {
+      "eyebrow": "About",
+      "title": "Software engineering",
+      "lead": "What this profession is, what a software engineer does, and why the field is in such demand today."
+    },
+    "definition": {
+      "eyebrow": "Definition",
+      "title": "What is software engineering",
+      "principlesTitle": "Key principles"
+    },
+    "tasks": {
+      "eyebrow": "The profession",
+      "title": "What a Software Engineer does",
+      "intro": "A software engineer takes part in every stage of building a product, not only in writing code."
+    },
+    "lifecycle": {
+      "eyebrow": "Process",
+      "title": "Software development life cycle",
+      "intro": "The Software Development Life Cycle is the sequence of stages every software product goes through."
+    },
+    "skills": {
+      "eyebrow": "Skills",
+      "title": "What a software engineer needs",
+      "intro": "The profession combines technical knowledge with the ability to work with people."
+    },
+    "importance": {
+      "eyebrow": "Why it matters",
+      "title": "Software engineering in today's world"
+    },
+    "department": {
+      "eyebrow": "Engineering College",
+      "title": "The programme at the college",
+      "intro": "Information about the programme is published only after the college confirms it.",
+      "whatStudentsStudy": "What students study",
+      "studyDuration": "Length of study",
+      "graduateSkills": "Graduate skills"
+    },
+    "cta": {
+      "label": "Keep exploring",
+      "text": "See how the programme is organised and where you can grow after it."
+    }
+  },
+  "curriculum": {
+    "intro": {
+      "eyebrow": "Curriculum",
+      "title": "What is studied each year",
+      "lead": "An interactive learning roadmap: choose a year to see its stages and subjects by semester. The official curriculum has not been published yet, so the subject cards are demos marked «Пример» (example)."
+    },
+    "structure": {
+      "eyebrow": "Structure",
+      "title": "How the programme is organised",
+      "intro": "The curriculum is built in levels: from year to semester, and from semester to individual subjects. The total length of study is to be confirmed.",
+      "levels": [
+        {
+          "id": "year",
+          "title": "Year",
+          "description": "An academic year. Each year has its own goals and builds on the previous one."
+        },
+        {
+          "id": "semester",
+          "title": "Semester",
+          "description": "Part of the academic year in which a specific set of subjects is studied."
+        },
+        {
+          "id": "subject",
+          "title": "Subject",
+          "description": "A single course with its own topics, practice and form of assessment."
+        }
+      ]
+    },
+    "roadmap": {
+      "eyebrow": "Roadmap",
+      "title": "Study year by year",
+      "intro": "Switch between years to see the stages of each year and the subjects of each semester.",
+      "demoNote": "Below is a demo structure. The official subjects and how they are split across semesters are to be confirmed."
+    },
+    "cta": {
+      "label": "Next steps",
+      "text": "Want to know which technologies are used in the programme?"
+    }
+  },
+  "technologies": {
+    "intro": {
+      "eyebrow": "Technologies",
+      "title": "Languages and tools",
+      "lead": "This page will list the programming languages and tools taught in the programme, with a short note on what each one is used for."
+    },
+    "listLabel": "Technologies"
+  },
+  "teachers": {
+    "intro": {
+      "eyebrow": "Teachers",
+      "title": "Who teaches in the programme",
+      "lead": "Teacher cards: photo, name, position, specialisation and a short biography. Details are published only after confirmation by the college and with the teachers' consent."
+    },
+    "listLabel": "Teacher cards",
+    "note": "These are placeholder cards for now. Their number does not reflect the real teaching staff.",
+    "cta": {
+      "label": "Contact the college",
+      "text": "Want to learn more about the programme's teachers?"
+    }
+  },
+  "careers": {
+    "intro": {
+      "eyebrow": "Careers",
+      "title": "Where to grow in IT",
+      "lead": "Professions that use software engineering knowledge. They are described in general terms: this page does not promise employment and does not describe specific vacancies."
+    },
+    "paths": {
+      "eyebrow": "Paths",
+      "title": "Career paths",
+      "intro": "Responsibilities and technologies are typical examples. They may differ from company to company."
+    },
+    "college": {
+      "eyebrow": "Engineering College",
+      "title": "Partners and internships",
+      "intro": "Company names and internship details are published only after confirmation and permission from the college.",
+      "partners": "Partner companies",
+      "internships": "Internships"
+    },
+    "cta": {
+      "label": "Next steps",
+      "text": "Start with the essentials — find out what the programme covers."
+    }
+  },
+  "projects": {
+    "intro": {
+      "eyebrow": "Student projects",
+      "title": "What students build",
+      "lead": "A gallery of student projects. For now it shows demo cards marked «Пример» (example): real projects are published only after authorship is confirmed and permission is given."
+    },
+    "listLabel": "Project gallery"
+  },
+  "news": {
+    "intro": {
+      "eyebrow": "News and events",
+      "title": "Life of the programme",
+      "lead": "News and events of the programme. For now there are only demo items marked «Пример» (example); real content will appear after the college confirms it."
+    },
+    "listLabel": "List of news and events"
+  },
+  "admission": {
+    "intro": {
+      "eyebrow": "Admission",
+      "title": "How to apply to the programme",
+      "lead": "Admission information will be collected here. It is published only after confirmation by the college admission office. Applications cannot be submitted through this website."
+    },
+    "listLabel": "Admission information",
+    "sections": [
+      { "id": "deadlines", "title": "Application deadlines" },
+      { "id": "requirements", "title": "Entry requirements" },
+      { "id": "documents", "title": "Required documents" },
+      { "id": "steps", "title": "Admission steps" },
+      { "id": "places", "title": "State-funded and fee-paying places" },
+      { "id": "tuition", "title": "Tuition fees" },
+      { "id": "contacts", "title": "Admission office contacts" }
+    ],
+    "cta": {
+      "label": "Any questions",
+      "text": "Still have questions about admission?"
+    }
+  },
+  "contacts": {
+    "intro": {
+      "eyebrow": "Contacts",
+      "title": "How to contact the college",
+      "lead": "The address, map and other contact details will appear after the college confirms them."
+    },
+    "listLabel": "Contact details"
+  }
+}

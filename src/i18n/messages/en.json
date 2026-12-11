@@ -1,0 +1,54 @@
+{
+  "skipLink": "Skip to content",
+  "brandHome": "Nexora — home",
+  "menu": { "open": "Open menu", "close": "Close menu" },
+  "mainNavigation": "Main navigation",
+  "languageSwitcher": "Choose language",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "curriculum": "Curriculum",
+    "technologies": "Technologies",
+    "teachers": "Teachers",
+    "careers": "Careers",
+    "projects": "Student Projects",
+    "news": "News and Events",
+    "admission": "Admission",
+    "contacts": "Contacts"
+  },
+  "footer": { "project": "Final project in software engineering" },
+  "breadcrumbs": "Breadcrumbs",
+  "backToTop": "Back to top",
+  "actions": {
+    "apply": "Apply",
+    "toContacts": "Go to contacts",
+    "toHome": "Go to home page",
+    "allTechnologies": "All technologies",
+    "allProjects": "All projects",
+    "allNews": "All news",
+    "backToNews": "All news and events"
+  },
+  "news": {
+    "types": { "news": "News", "event": "Event" },
+    "notFoundTitle": "Item not found",
+    "notFoundLead": "There is no such news item or event. The address may contain a typo."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "lead": "The address may contain a typo, or the page may have been moved."
+  },
+  "curriculum": {
+    "yearSwitcher": "Choose a year",
+    "stages": "Stages of the year",
+    "semester": "Semester {number}"
+  },
+  "teachers": { "position": "Position", "subject": "Specialisation", "bio": "Biography" },
+  "careers": {
+    "responsibilities": "Main responsibilities",
+    "skills": "Required skills",
+    "technologies": "Example technologies"
+  },
+  "contacts": { "address": "Address", "map": "Map", "mapLabel": "Map: location to be confirmed" },
+  "projects": { "provisional": "Categories are provisional." }
+}

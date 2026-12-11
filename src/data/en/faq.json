@@ -1,0 +1,37 @@
+[
+  {
+    "id": "what-is-software-engineering",
+    "question": "What is software engineering?",
+    "answer": "It is an engineering discipline about building software systematically: analysing requirements, designing, developing, testing and maintaining the product. Learn more on the About page."
+  },
+  {
+    "id": "difference-from-programming",
+    "question": "How is software engineering different from programming?",
+    "answer": "Programming means writing code. Software engineering is broader: it covers the whole product life cycle, including requirements, architecture, quality assurance and teamwork."
+  },
+  {
+    "id": "study-duration",
+    "question": "How long does the programme last?",
+    "answer": "To be confirmed. The length of study will be published after official confirmation by the college."
+  },
+  {
+    "id": "admission-documents",
+    "question": "Which documents are needed to apply?",
+    "answer": "To be confirmed. The list of documents will appear on the Admission page after the admission office confirms it."
+  },
+  {
+    "id": "budget-places",
+    "question": "Are there state-funded places?",
+    "answer": "To be confirmed. Information about state-funded and fee-paying places is published only after the admission office confirms it."
+  },
+  {
+    "id": "prior-experience",
+    "question": "Do I need programming experience before applying?",
+    "answer": "To be confirmed. Entry requirements will be published on the Admission page."
+  },
+  {
+    "id": "apply-online",
+    "question": "Can I apply through this website?",
+    "answer": "No. This website is for information only and does not accept applications. How to submit documents will be described on the Admission page."
+  }
+]

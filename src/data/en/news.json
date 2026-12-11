@@ -1,0 +1,29 @@
+[
+  {
+    "id": "example-news-1",
+    "title": "Example news item 1",
+    "summary": "A demo item. It shows what a programme news item will look like and will be replaced with real content.",
+    "content": [
+      "This is a demo item, not real college news.",
+      "It shows what the news list and a single news page look like. When the college provides real news, this item will be replaced."
+    ]
+  },
+  {
+    "id": "example-event-1",
+    "title": "Example event 1",
+    "summary": "A demo event. The date and description are examples, not information about a real event.",
+    "content": [
+      "This is a demo item, not a real college event.",
+      "The date is shown only as a formatting example. Real events will appear after the college confirms them."
+    ]
+  },
+  {
+    "id": "example-news-2",
+    "title": "Example news item 2",
+    "summary": "Another demo item for checking the list and the sorting by date.",
+    "content": [
+      "This is a demo item, not real college news.",
+      "It shows that news items are listed by date, newest first."
+    ]
+  }
+]
