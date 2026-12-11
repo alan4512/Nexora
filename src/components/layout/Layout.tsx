@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { stripLanguage } from '../../i18n/languages'
 import { useMessages } from '../../i18n/messages'
+import BackToTop from './BackToTop'
 import Breadcrumbs from './Breadcrumbs'
 import Footer from './Footer'
 import Header from './Header'
@@ -38,6 +39,8 @@ export default function Layout({ children }: LayoutProps) {
         </main>
         <Footer />
       </div>
+
+      <BackToTop />
     </>
   )
 }
